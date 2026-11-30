@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Design Definition</title>
+  <meta name="description" content="A collaborative definition of Open Design: what it takes for a design to be open, and how to share it under copyright, patents, design rights, trademarks and trade dress.">
+
+  <!-- Fonts: Manrope (headings, interface), Geist (paragraphs), Geist Mono (the definition). All SIL OFL. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap (MIT) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0B2545;
+      --paper: #FBFBFD;
+      --cobalt: #1F3FD1;
+      --cobalt-dark: #172F9E;
+      --mist: #EBEFF7;
+      --orange: #FF8A1F;
+      --orange-light: #FFA64D;
+      --orange-deep: #C94F0A;
+      --orange-deeper: #A94108;
+      --brand-gradient: linear-gradient(135deg, #0B2545 0%, #1F3FD1 55%, #2A6BF0 100%);
+      --rule: #C5CEE0;
+      --muted: #4A5873;
+      --font-head: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-code: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      --bs-body-font-family: var(--font-body);
+      --bs-body-font-size: 1.0625rem;
+      --bs-body-line-height: 1.55;
+      --bs-body-color: var(--ink);
+      --bs-body-bg: var(--paper);
+      --bs-link-color-rgb: 31, 63, 209;
+      --bs-link-hover-color-rgb: 23, 47, 158;
+    }
+
+    html { scroll-padding-top: 1.5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    h1, h2, h3, h4, h5, h6, .font-head { font-family: var(--font-head); color: var(--ink); }
+    p { max-width: 68ch; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background: var(--brand-gradient);
+    }
+    /* Dotted grid on top of the gradient, fading out towards the lower left so the text stays easy to read */
+    .hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.5) 1.25px, transparent 1.5px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to top right, transparent 25%, #000 90%);
+              mask-image: linear-gradient(to top right, transparent 25%, #000 90%);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero .navbar { padding-block: 1.25rem; }
+    .hero .navbar-brand,
+    .hero .nav-link { font-family: var(--font-head); color: #fff; }
+    .hero .navbar-brand { font-weight: 600; }
+    .hero .nav-link { opacity: .9; }
+    .hero .nav-link:hover, .hero .nav-link:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+    .hero .navbar-toggler { border-color: var(--orange); --bs-navbar-toggler-focus-width: .2rem; }
+    .hero .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(255,138,31,.5); }
+    .hero .navbar-toggler-icon {
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FF8A1F' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      background-image: var(--bs-navbar-toggler-icon-bg);
+    }
+    .hero-body { padding-block: 5rem 6rem; }
+    .hero-version {
+      display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--orange);
+      border: 1px solid var(--orange); background: rgba(11,37,69,.55); padding: .2rem .6rem; margin-bottom: 1.5rem;
+    }
+    .hero-version a { color: var(--orange); text-decoration: none; }
+    .hero-version a:hover, .hero-version a:focus-visible { text-decoration: underline; }
+    .hero h1 {
+      color: #fff; font-weight: 800; letter-spacing: -.025em; line-height: .95;
+      font-size: clamp(3rem, 9.5vw, 7rem); margin: 0 0 1.75rem;
+    }
+    .hero .lead { font-family: var(--font-body); font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.4; max-width: 36rem; color: #fff; }
+    .hero .btn { font-family: var(--font-head); font-weight: 600; border-radius: 0; padding: .7rem 1.4rem; }
+    .btn-accent { background: var(--orange-deep); color: #fff; border-color: var(--orange-deep); }
+    .btn-accent:hover, .btn-accent:focus-visible { background: var(--orange-deeper); color: #fff; border-color: var(--orange-deeper); }
+    .btn-line { color: #fff; border-color: #fff; }
+    .btn-line:hover, .btn-line:focus-visible { background: #fff; color: var(--cobalt); border-color: #fff; }
+
+    /* ---------- Sections ---------- */
+    .page-section { padding-block: 4.5rem; }
+    .page-section.tinted { background: var(--mist); }
+    .page-section > .container > h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.015em; margin-bottom: 1.5rem; }
+    .page-section h3.sub { font-weight: 600; font-size: 1.35rem; margin-bottom: .5rem; }
+
+    .meaning { border-top: 4px solid var(--orange); padding-top: 1rem; height: 100%; }
+    .meaning p { margin-bottom: 0; }
+
+    .text-muted-ink { color: var(--muted); }
+
+    /* ---------- Definition (rendered from the .md file) ---------- */
+    .file-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: center;
+      background: var(--ink); color: #fff; padding: .6rem 1rem; font-family: var(--font-code); font-size: .85rem;
+    }
+    .file-head a { color: #fff; font-family: var(--font-head); }
+    .file-head a:hover { color: var(--mist); }
+    .file-body { background: #fff; border: 1px solid var(--rule); border-top: 0; padding: 1.5rem 1.25rem 2.5rem; }
+    @media (min-width: 768px) { .file-body { padding: 2.25rem 2.75rem 3.5rem; } }
+
+    #definition-content {
+      font-family: var(--font-code); font-size: .85rem; line-height: 1.75; max-width: 88ch;
+      font-variant-ligatures: contextual; overflow-wrap: anywhere;
+    }
+    #definition-content h3, #definition-content h4, #definition-content h5 {
+      font-family: var(--font-head); line-height: 1.2; letter-spacing: -.01em;
+    }
+    #definition-content h3 { font-size: 1.6rem; font-weight: 800; margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    #definition-content h3:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+    #definition-content h4 { font-size: 1.15rem; font-weight: 600; margin: 1.75rem 0 .5rem; }
+    #definition-content p { max-width: none; margin-bottom: 1rem; }
+    #definition-content ul, #definition-content ol { padding-left: 1.4rem; }
+    #definition-content li { margin-bottom: .45rem; }
+    #definition-content li > ul, #definition-content li > ol { margin-top: .45rem; }
+    #definition-content a { color: var(--cobalt); text-underline-offset: .18em; }
+    #definition-content a:hover { color: var(--cobalt-dark); }
+    #definition-content em { font-style: normal; border-bottom: 1px dotted var(--muted); }
+
+    .toc { font-family: var(--font-head); font-size: .95rem; }
+    .toc-title { font-weight: 600; margin-bottom: .6rem; }
+    .toc ol { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--rule); }
+    .toc li a { display: block; padding: .3rem 0 .3rem .9rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
+    .toc li a:hover, .toc li a:focus-visible { border-left-color: var(--orange); color: var(--cobalt); }
+    @media (min-width: 992px) { .toc-wrap { position: sticky; top: 1.5rem; } }
+
+    .status-msg { font-family: var(--font-head); border-left: 4px solid var(--cobalt); background: var(--mist); padding: 1rem 1.25rem; }
+
+    /* ---------- References (rendered by citation-js) ---------- */
+    .refs .csl-bib-body { max-width: 80ch; }
+    .refs .csl-entry { margin-bottom: .9rem; padding-left: 1.75rem; text-indent: -1.75rem; }
+    .refs a { overflow-wrap: anywhere; }
+
+    footer {
+      position: relative; overflow: hidden; background: var(--brand-gradient); color: #fff;
+      padding-block: 3rem; font-family: var(--font-head); font-size: .95rem;
+    }
+    /* Same dotted grid as the hero, fading out towards the left where the text is */
+    footer::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.5) 1.25px, transparent 1.5px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 70%);
+              mask-image: linear-gradient(to left, #000 0%, transparent 70%);
+    }
+    footer > .container { position: relative; z-index: 1; }
+    footer a { color: #fff; }
+    footer a:hover, footer a:focus-visible { color: var(--orange); }
+    footer p { max-width: none; margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <nav class="navbar navbar-expand-md navbar-dark px-0" aria-label="Main">
+      <a class="navbar-brand" href="#top">Open Design Definition</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-controls="mainnav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainnav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
+          <li class="nav-item"><a class="nav-link" href="#definition">Definition</a></li>
+          <li class="nav-item"><a class="nav-link" href="#take-part">Take part</a></li>
+          <li class="nav-item"><a class="nav-link" href="#references">References</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hero-body" id="top">
+      <span class="hero-version" id="hero-version">Version <span id="version">0.5</span>, draft for discussion</span>
+      <h1>Open Design Definition</h1>
+      <p class="lead">An open definition of Open Design, co-designed during an open, collaborative process.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-accent" href="#definition">Read the definition</a>
+        <a class="btn btn-line" href="https://github.com/OpenDesign-WorkingGroup/Open-Design-Definition">Contribute on GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-section" id="introduction">
+    <div class="container">
+      <h2>Introduction</h2>
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <p>The Open Design Definition is an open source and collaborative effort to create a formal (and open!) definition of Open Design, a crucial and missing step towards developing all the other important aspects of Open Design. Open source software and open data already have clear definitions that tell you what to expect from a project that carries the name. Open Design has had no such shared reference.</p>
+          <p>It is a <em>definition</em>, not a <em>license</em>: a document developed by a community to say what Open Design is, whereas a license is a legal tool for managing the use of an intellectual property. The text is meant to start discussion, help communities form around Open Design, and make it easier to choose a license or another sharing strategy. It builds on the <a href="https://opensource.org/osd">Open Source Definition</a>, the <a href="https://www.oshwa.org/definition/">Open Source Hardware Definition</a> and the <a href="https://5stardata.info/">5-star Open Data</a> scheme, and it can be forked for sub-definitions of a single branch of design.</p>
+          <p>A complete definition of what Open Design could represent for many different types of designers, as a form of the Open Knowledge movement, has yet to be finalised, and the word &ldquo;design&rdquo; itself has many potential meanings and applications. To quote a much-used <a href="http://bit.ly/zCev5Y">phrase</a>, &ldquo;Design is to design a design to produce a design&rdquo;. The definition is therefore co-designed through inclusive and collaborative methods rooted in public discussion, workshopping and sharing different understandings of the field, so that it can cover all the different meanings and applications of design, from product, fashion, graphic and interior design to service and interaction design.</p>
+        </div>
+        <div class="col-lg-5">
+          <h3 class="sub">Covered in the definition</h3>
+          <p class="text-muted-ink mb-2">Copyright, patents, unregistered and registered design rights, trademarks, trade dress, designs with no protection, and trade secrets. For each one it says when the right applies and how to share a project that is under it.</p>
+        </div>
+      </div>
+
+      <h3 class="sub mt-5 mb-4">Design means three things</h3>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="meaning">
+            <h4 class="h5 font-head fw-semibold">A process</h4>
+            <p>To design something. If the design process of an Open Design project is documented, that documentation is published together with the project.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="meaning">
+            <h4 class="h5 font-head fw-semibold">A documentation</h4>
+            <p>The drawings and source files. They must be released in the preferred format for making changes, in fully documented open formats.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="meaning">
+            <h4 class="h5 font-head fw-semibold">An outcome</h4>
+            <p>The design in its usable version, the artifact. Anyone can study, modify, distribute, make, prototype and sell it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section tinted" id="definition">
+    <div class="container">
+      <h2>The definition</h2>
+      <div class="row g-4">
+        <aside class="col-lg-3" aria-label="Contents of the definition">
+          <div class="toc-wrap">
+            <div class="toc" id="toc">
+              <div class="toc-title">Contents</div>
+              <ol id="toc-list"></ol>
+            </div>
+          </div>
+        </aside>
+        <div class="col-lg-9">
+          <div class="file-head">
+            <span id="file-name">open.design.definition.md</span>
+            <span><a id="raw-link" href="#">View the raw file</a></span>
+          </div>
+          <article class="file-body">
+            <div id="definition-content" aria-live="polite">
+              <p class="status-msg">Loading the definition…</p>
+            </div>
+            <noscript><p class="status-msg">This page loads the definition with JavaScript. You can also read it as a <a href="open.design_definition/open.design.definition.md">plain Markdown file</a>.</p></noscript>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="take-part">
+    <div class="container">
+      <h2>Take part</h2>
+      <div class="row">
+        <div class="col-lg-7">
+          <p>This project started from the <a href="http://design.okfn.org/">Open Design Working Group</a> of the Open Knowledge Foundation, and everybody is welcome to join. You can read more about the <a href="http://design.okfn.org/current-projects/">current projects</a>, see the details about <a href="http://design.okfn.org/members">becoming a member</a>, and introduce yourself on the discussion list so we can get you involved.</p>
+          <ul>
+            <li>Read and discuss the open points in the <a href="https://github.com/OpenDesign-WorkingGroup/Open-Design-Definition/issues">issue tracker</a>.</li>
+            <li>Propose changes to the text in the <a href="https://github.com/OpenDesign-WorkingGroup/Open-Design-Definition">GitHub repository</a>.</li>
+            <li>Introduce yourself on the <a href="http://lists.okfn.org/mailman/listinfo/opendesign">Open Design discussion list</a>, whose <a href="http://lists.okfn.org/pipermail/opendesign/">archives</a> are public.</li>
+            <li>Fork the repository to write a definition for one branch of design.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section tinted refs" id="references">
+    <div class="container">
+      <h2>References</h2>
+
+      <h3 class="sub mt-4">Related definitions and licenses</h3>
+      <p class="text-muted-ink">The documents this definition is adapted from, and the licenses it recommends.</p>
+      <div id="refs-definitions"></div>
+
+      <h3 class="sub mt-5">Legal and design background</h3>
+      <p class="text-muted-ink">Works on design rights, Creative Commons licenses and open design practice.</p>
+      <div id="refs-background"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>The Open Design Definition is published under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> license.</p>
+    <p>Authored by the <a href="http://design.okfn.org/">Open Design + Hardware Working Group</a> of the <a href="http://okfn.org/">Open Knowledge Foundation</a>.</p>
+  </div>
+</footer>
+
+<!-- Open source components: jQuery (MIT), Bootstrap (MIT), marked (MIT), Citation.js (MIT) -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/citation-js@0.4.0-9"></script>
+
+<script>
+  // ------------------------------------------------------------------
+  // Configuration: path of the definition, relative to this page.
+  // Must be served over http(s); browsers block fetching local files.
+  // ------------------------------------------------------------------
+  var DEFINITION_URL = 'open.design_definition/open.design.definition.md';
+  // GitHub repository whose latest release is shown in the hero badge.
+  var GITHUB_REPO = 'OpenDesign-WorkingGroup/Open-Design-Definition';
+  // BibTeX files for the two reference sections, relative to this page.
+  var BIB_DEFINITIONS = 'opendesign.bib';
+  var BIB_BACKGROUND = 'process.bib';
+
+  $(function () {
+
+    // ---------- 1. Definition from the Markdown file ----------
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    $('#file-name').text(DEFINITION_URL.split('/').pop());
+    $('#raw-link').attr('href', DEFINITION_URL);
+
+    $.ajax({ url: DEFINITION_URL, dataType: 'text' })
+      .done(function (md) {
+        var $doc = $('<div>').html(marked.parse(md, { gfm: true }));
+
+        // Demote headings by one level: the page has its own h1 and h2.
+        for (var n = 5; n >= 1; n--) {
+          $doc.find('h' + n).each(function () {
+            $(this).replaceWith($('<h' + (n + 1) + '>').html($(this).html()));
+          });
+        }
+
+        // The document title becomes the version badge, then is removed.
+        var $title = $doc.find('h2').first();
+        var match = /v\.?\s*([0-9][0-9.]*)/i.exec($title.text());
+        if (match) { $('#version').text(match[1]); }
+        $title.remove();
+
+        // Build the table of contents from the section headings.
+        var used = {};
+        $doc.find('h3').each(function () {
+          var base = slugify($(this).text()) || 'section';
+          var id = base, i = 2;
+          while (used[id]) { id = base + '-' + i++; }
+          used[id] = true;
+          $(this).attr('id', id);
+          $('<li>').append($('<a>').attr('href', '#' + id).text($(this).text())).appendTo('#toc-list');
+        });
+
+        // Open external links in a new tab.
+        $doc.find('a[href^="http"]').attr({ target: '_blank', rel: 'noopener' });
+
+        $('#definition-content').empty().append($doc.contents());
+      })
+      .fail(function () {
+        $('#definition-content').html(
+          '<p class="status-msg">The definition could not be loaded. Serve this page over http(s) ' +
+          'rather than opening it as a local file, and check the path in <code>DEFINITION_URL</code>. ' +
+          'You can also read the <a href="' + DEFINITION_URL + '">plain Markdown file</a>.</p>'
+        );
+        $('#toc').hide();
+      });
+
+    // ---------- 2. References with Citation.js ----------
+    function renderRefs(selector, data) {
+      try {
+        // The Citation.js browser bundle exposes require(), not a global Cite.
+        var Cite = require('citation-js');
+        var html = new Cite(data).format('bibliography', { format: 'html', template: 'apa', lang: 'en-US' });
+        // Citation.js prints URLs as plain text: turn them into links.
+        html = html.replace(/(https?:\/\/[^\s<]+[^\s<.,;])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+        $(selector).html(html);
+      } catch (err) {
+        $(selector).html('<p class="status-msg">The references could not be rendered. Please try again later.</p>');
+        if (window.console) { console.error(err); }
+      }
+    }
+
+    function loadRefs(selector, url) {
+      $.ajax({ url: url, dataType: 'text' })
+        .done(function (bib) { renderRefs(selector, bib); })
+        .fail(function () {
+          $(selector).html(
+            '<p class="status-msg">The references could not be loaded. Check the file path <code>' + url +
+            '</code>, or open the <a href="' + url + '">BibTeX file</a> directly.</p>'
+          );
+        });
+    }
+
+    loadRefs('#refs-definitions', BIB_DEFINITIONS);
+    loadRefs('#refs-background', BIB_BACKGROUND);
+
+    // ---------- 3. Latest version on GitHub ----------
+    function showVersion(v) {
+      var label = 'Latest release ' + v.tag + (v.name && v.name !== v.tag ? ', ' + v.name : '');
+      $('#hero-version').empty().append(
+        $('<a>').attr({ href: v.url, target: '_blank', rel: 'noopener' }).text(label)
+      );
+    }
+
+    function latestVersion() {
+      var api = 'https://api.github.com/repos/' + GITHUB_REPO;
+      var cacheKey = 'odd-latest-' + GITHUB_REPO;
+      try {
+        var cached = JSON.parse(sessionStorage.getItem(cacheKey));
+        if (cached && cached.tag) { return showVersion(cached); }
+      } catch (e) { /* storage unavailable: carry on */ }
+
+      function done(v) {
+        showVersion(v);
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(v)); } catch (e) { /* ignore */ }
+      }
+
+      // Preferred source: the latest published GitHub release.
+      $.getJSON(api + '/releases/latest')
+        .done(function (r) { done({ tag: r.tag_name, name: r.name, url: r.html_url }); })
+        .fail(function () {
+          // No release published: fall back to a tag, if any exist.
+          $.getJSON(api + '/tags?per_page=1').done(function (tags) {
+            if (tags.length) {
+              done({ tag: tags[0].name, name: '',
+                     url: 'https://github.com/' + GITHUB_REPO + '/releases/tag/' + encodeURIComponent(tags[0].name) });
+            }
+          });
+        });
+      // If both fail, the badge keeps the version read from the Markdown file.
+    }
+
+    latestVersion();
+  });
+</script>
+</body>
+</html>
