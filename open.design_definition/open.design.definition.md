@@ -1,4 +1,4 @@
-The Open Design Definition v. 0.6
+The Open Design Definition v. 0.8
 =================================
 
 ## License
