@@ -2,7 +2,8 @@ The Open Design Definition v. 0.8
 =================================
 
 ## License
-This document is published under a Creative Commons [Attribution 3.0 Unported (CC BY 3.0)](http://creativecommons.org/licenses/by/3.0/deed.en_US). Parts of this document have been adopted from the [Open Source Hardware Definition](http://freedomdefined.org/OSHW) / [Open Source Definition](http://opensource.org/osd-annotated).
+This document is published under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. Parts of this document have been adopted from the [Open Source Hardware Definition](http://freedomdefined.org/OSHW) / [Open Source Definition](http://opensource.org/osd-annotated).
+
 
 ## Authors
 Authorships of this document can be referred to the [Open Design + Hardware (OD+H) Working Group](http://design.okfn.org/) of the [Open Knowledge Foundation](http://okfn.org/). Single authors can be seen as:
