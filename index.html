@@ -18,6 +18,7 @@
     :root {
       --ink: #0B2545;
       --paper: #FBFBFD;
+      --desk: #DCE3EF;
       --cobalt: #1F3FD1;
       --cobalt-dark: #172F9E;
       --mist: #EBEFF7;
@@ -25,7 +26,7 @@
       --orange-light: #FFA64D;
       --orange-deep: #C94F0A;
       --orange-deeper: #A94108;
-      --brand-gradient: linear-gradient(135deg, #0B2545 0%, #1F3FD1 55%, #2A6BF0 100%);
+      --brand-gradient: linear-gradient(135deg, #9DB4EC 0%, #C4D3F4 50%, #E3EBFB 100%);
       --rule: #C5CEE0;
       --muted: #4A5873;
       --font-head: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -36,44 +37,33 @@
       --bs-body-font-size: 1.0625rem;
       --bs-body-line-height: 1.55;
       --bs-body-color: var(--ink);
-      --bs-body-bg: var(--paper);
+      --bs-body-bg: transparent;
       --bs-link-color-rgb: 31, 63, 209;
       --bs-link-hover-color-rgb: 23, 47, 158;
     }
 
-    html { scroll-padding-top: 1.5rem; }
+    html { scroll-padding-top: 1.5rem; background: #C4D3F4 var(--brand-gradient) fixed no-repeat; }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
     h1, h2, h3, h4, h5, h6, .font-head { font-family: var(--font-head); color: var(--ink); }
     p { max-width: 68ch; }
 
     /* ---------- Hero ---------- */
-    .hero {
-      position: relative; overflow: hidden; color: #fff;
-      background: var(--brand-gradient);
-    }
-    /* Dotted grid on top of the gradient, fading out towards the lower left so the text stays easy to read */
-    .hero::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255,255,255,.5) 1.25px, transparent 1.5px);
-      background-size: 26px 26px;
-      -webkit-mask-image: linear-gradient(to top right, transparent 25%, #000 90%);
-              mask-image: linear-gradient(to top right, transparent 25%, #000 90%);
-    }
+    .hero { color: var(--ink); }
     .hero > .container { position: relative; z-index: 1; }
     .hero .navbar { padding-block: 1.25rem; }
     .hero .navbar-brand,
-    .hero .nav-link { font-family: var(--font-head); color: #fff; }
+    .hero .nav-link { font-family: var(--font-head); color: var(--ink); }
     .hero .navbar-brand { font-weight: 600; }
-    .hero .nav-link { opacity: .9; }
-    .hero .nav-link:hover, .hero .nav-link:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-    .hero .navbar-toggler { border-color: var(--orange); --bs-navbar-toggler-focus-width: .2rem; }
-    .hero .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(255,138,31,.5); }
+    .hero .nav-link { font-weight: 500; }
+    .hero .nav-link:hover, .hero .nav-link:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange-deep); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+    .hero .navbar-toggler { border-color: var(--orange-deep); --bs-navbar-toggler-focus-width: .2rem; }
+    .hero .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(201,79,10,.4); }
     .hero .navbar-toggler-icon {
-      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FF8A1F' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23C94F0A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
       background-image: var(--bs-navbar-toggler-icon-bg);
     }
-    .hero-body { padding-block: 5rem 6rem; }
+    .hero-body { padding-block: 5rem 9rem; }
     .hero-version {
       display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--orange);
       border: 1px solid var(--orange); background: rgba(11,37,69,.55); padding: .2rem .6rem; margin-bottom: 1.5rem;
@@ -81,23 +71,39 @@
     .hero-version a { color: var(--orange); text-decoration: none; }
     .hero-version a:hover, .hero-version a:focus-visible { text-decoration: underline; }
     .hero h1 {
-      color: #fff; font-weight: 800; letter-spacing: -.025em; line-height: .95;
+      color: var(--ink); font-weight: 800; letter-spacing: -.025em; line-height: .95;
       font-size: clamp(3rem, 9.5vw, 7rem); margin: 0 0 1.75rem;
     }
-    .hero .lead { font-family: var(--font-body); font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.4; max-width: 36rem; color: #fff; }
+    .hero .lead { font-family: var(--font-body); font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.4; max-width: 36rem; color: var(--ink); }
     .hero .btn { font-family: var(--font-head); font-weight: 600; border-radius: 0; padding: .7rem 1.4rem; }
     .btn-accent { background: var(--orange-deep); color: #fff; border-color: var(--orange-deep); }
     .btn-accent:hover, .btn-accent:focus-visible { background: var(--orange-deeper); color: #fff; border-color: var(--orange-deeper); }
-    .btn-line { color: #fff; border-color: #fff; }
-    .btn-line:hover, .btn-line:focus-visible { background: #fff; color: var(--cobalt); border-color: #fff; }
+    .btn-line { color: var(--ink); border-color: var(--ink); }
+    .btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     /* ---------- Sections ---------- */
-    .page-section { padding-block: 4.5rem; }
-    .page-section.tinted { background: var(--mist); }
+    /* ---------- Stack of papers ---------- */
+    /* Each section is a white sheet lying on the previous one, with a soft shadow. */
+    main { position: relative; z-index: 2; }
+    .page-section { padding-block: 0; margin-top: -3.25rem; position: relative; }
+    .page-section:first-child { margin-top: -5.5rem; }
+    .page-section > .container {
+      --sheet-w: 1180px;
+      width: 100%; max-width: min(var(--sheet-w), calc(100% - 1.5rem));
+      background: #fff; padding: 2.25rem 1.15rem 5rem;
+      box-shadow: 0 2px 4px rgba(11,37,69,.22), 0 12px 24px rgba(11,37,69,.22), 0 32px 64px rgba(11,37,69,.32);
+    }
+    .page-section:nth-of-type(even) > .container { --sheet-w: 1080px; }
+    @media (min-width: 768px) {
+      .page-section > .container { padding: 3.5rem 3.5rem 6rem; }
+    }
     .page-section > .container > h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.015em; margin-bottom: 1.5rem; }
     .page-section h3.sub { font-weight: 600; font-size: 1.35rem; margin-bottom: .5rem; }
 
-    .meaning { border-top: 4px solid var(--orange); padding-top: 1rem; height: 100%; }
+    .meaning {
+      border-top: 4px solid var(--orange); background: #fff; height: 100%; padding: 1.1rem 1.25rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(11,37,69,.25), 0 8px 18px rgba(11,37,69,.2);
+    }
     .meaning p { margin-bottom: 0; }
 
     .text-muted-ink { color: var(--muted); }
@@ -109,7 +115,8 @@
     }
     .file-head a { color: #fff; font-family: var(--font-head); }
     .file-head a:hover { color: var(--mist); }
-    .file-body { background: #fff; border: 1px solid var(--rule); border-top: 0; padding: 1.5rem 1.25rem 2.5rem; }
+    .file-head { position: relative; z-index: 1; box-shadow: 0 -2px 8px rgba(11,37,69,.12); }
+    .file-body { background: #fff; border: 1px solid var(--rule); border-top: 0; padding: 1.5rem 1.25rem 2.5rem; box-shadow: 0 12px 28px rgba(11,37,69,.25); }
     @media (min-width: 768px) { .file-body { padding: 2.25rem 2.75rem 3.5rem; } }
 
     #definition-content {
@@ -145,21 +152,14 @@
     .refs a { overflow-wrap: anywhere; }
 
     footer {
-      position: relative; overflow: hidden; background: var(--brand-gradient); color: #fff;
+      position: relative; color: var(--ink);
       padding-block: 3rem; font-family: var(--font-head); font-size: .95rem;
     }
-    /* Same dotted grid as the hero, fading out towards the left where the text is */
-    footer::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255,255,255,.5) 1.25px, transparent 1.5px);
-      background-size: 26px 26px;
-      -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 70%);
-              mask-image: linear-gradient(to left, #000 0%, transparent 70%);
-    }
     footer > .container { position: relative; z-index: 1; }
-    footer a { color: #fff; }
-    footer a:hover, footer a:focus-visible { color: var(--orange); }
+    footer a { color: var(--ink); text-underline-offset: .2em; }
+    footer a:hover, footer a:focus-visible { color: var(--cobalt-dark); }
     footer p { max-width: none; margin-bottom: .5rem; }
+    footer { margin-top: -3.25rem; padding-block: 7rem 3rem; }
   </style>
 </head>
 <body>
