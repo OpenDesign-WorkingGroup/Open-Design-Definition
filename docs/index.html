@@ -158,6 +158,12 @@
     footer > .container { position: relative; z-index: 1; }
     footer a { color: var(--ink); text-underline-offset: .2em; }
     footer a:hover, footer a:focus-visible { color: var(--cobalt-dark); }
+    .cite-btn { font-family: var(--font-head); font-weight: 600; border-radius: 0; padding: .7rem 1.4rem; }
+    .bibtex {
+      font-family: var(--font-code); font-size: .85rem; line-height: 1.6; max-width: 88ch; margin: 0;
+      background: var(--mist); border-left: 4px solid var(--accent); padding: 1rem 1.25rem;
+      overflow-x: auto; white-space: pre;
+    }
     footer p { max-width: none; margin-bottom: .5rem; }
     footer { margin-top: -3.25rem; padding-block: 7rem 3rem; }
   </style>
@@ -176,6 +182,7 @@
           <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
           <li class="nav-item"><a class="nav-link" href="#definition">Definition</a></li>
           <li class="nav-item"><a class="nav-link" href="#take-part">Take part</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cite">Cite</a></li>
           <li class="nav-item"><a class="nav-link" href="#references">References</a></li>
         </ul>
       </div>
@@ -279,6 +286,22 @@
     </div>
   </section>
 
+  <section class="page-section refs" id="cite">
+    <div class="container">
+      <h2>How to cite the Open Design Definition?</h2>
+      <p class="text-muted-ink">If you use or refer to the definition in your work, please cite it as follows, and add the year and the date you accessed it.</p>
+      <div id="cite-formatted"></div>
+
+      <h3 class="sub mt-4">BibTeX</h3>
+      <pre id="cite-bibtex" class="bibtex" tabindex="0">Loading…</pre>
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+        <a id="cite-download" class="btn btn-accent cite-btn" href="opendesigndefinition.bib" download>Download the .bib file</a>
+        <button id="cite-copy" type="button" class="btn btn-line cite-btn">Copy BibTeX</button>
+        <span id="cite-copy-status" class="text-muted-ink" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
   <section class="page-section tinted refs" id="references">
     <div class="container">
       <h2>References</h2>
@@ -313,12 +336,20 @@
   // Configuration: path of the definition, relative to this page.
   // Must be served over http(s); browsers block fetching local files.
   // ------------------------------------------------------------------
-  var DEFINITION_URL = '../open.design_definition/open.design.definition.md';
+  // Candidate locations of the definition, tried in order: the first one that loads is used.
+  // The raw GitHub file is the fallback for when the Markdown is not inside the published folder
+  // (for instance on GitHub Pages); it always shows the latest version on the master branch.
+  var DEFINITION_URLS = [
+    '../open.design_definition/open.design.definition.md',
+    'https://raw.githubusercontent.com/OpenDesign-WorkingGroup/Open-Design-Definition/master/open.design_definition/open.design.definition.md'
+  ];
   // GitHub repository whose latest release is shown in the hero badge.
   var GITHUB_REPO = 'OpenDesign-WorkingGroup/Open-Design-Definition';
   // BibTeX files for the two reference sections, relative to this page.
   var BIB_DEFINITIONS = 'opendesign.bib';
   var BIB_BACKGROUND = 'process.bib';
+  // BibTeX file for citing the definition itself (also offered as a download).
+  var BIB_CITE = 'opendesigndefinition.bib';
 
   $(function () {
 
@@ -327,11 +358,24 @@
       return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
 
-    $('#file-name').text(DEFINITION_URL.split('/').pop());
-    $('#raw-link').attr('href', DEFINITION_URL);
+    $('#file-name').text(DEFINITION_URLS[0].split('/').pop());
+    $('#raw-link').attr('href', DEFINITION_URLS[0]);
 
-    $.ajax({ url: DEFINITION_URL, dataType: 'text' })
-      .done(function (md) {
+    // Try each candidate location in order; resolve with the text and the URL that worked.
+    function fetchDefinition(urls, index) {
+      var d = $.Deferred();
+      (function attempt(i) {
+        if (i >= urls.length) { return d.reject(); }
+        $.ajax({ url: urls[i], dataType: 'text' })
+          .done(function (md) { d.resolve(md, urls[i]); })
+          .fail(function () { attempt(i + 1); });
+      })(index || 0);
+      return d.promise();
+    }
+
+    fetchDefinition(DEFINITION_URLS)
+      .done(function (md, usedUrl) {
+        $('#raw-link').attr('href', usedUrl);
         var $doc = $('<div>').html(marked.parse(md, { gfm: true }));
 
         // Demote headings by one level: the page has its own h1 and h2.
@@ -366,8 +410,8 @@
       .fail(function () {
         $('#definition-content').html(
           '<p class="status-msg">The definition could not be loaded. Serve this page over http(s) ' +
-          'rather than opening it as a local file, and check the path in <code>DEFINITION_URL</code>. ' +
-          'You can also read the <a href="' + DEFINITION_URL + '">plain Markdown file</a>.</p>'
+          'rather than opening it as a local file, and check the paths in <code>DEFINITION_URLS</code>. ' +
+          'You can also read the <a href="' + DEFINITION_URLS[DEFINITION_URLS.length - 1] + '">plain Markdown file</a>.</p>'
         );
         $('#toc').hide();
       });
@@ -400,6 +444,36 @@
 
     loadRefs('#refs-definitions', BIB_DEFINITIONS);
     loadRefs('#refs-background', BIB_BACKGROUND);
+
+    // ---------- 2b. How to cite the definition ----------
+    $('#cite-download').attr('href', BIB_CITE);
+    $.ajax({ url: BIB_CITE, dataType: 'text' })
+      .done(function (bib) {
+        renderRefs('#cite-formatted', bib);
+        $('#cite-bibtex').text(bib.trim());
+      })
+      .fail(function () {
+        $('#cite-formatted').html('<p class="status-msg">The citation could not be loaded. Check the file path <code>' + BIB_CITE + '</code>.</p>');
+        $('#cite-bibtex').text('');
+      });
+
+    $('#cite-copy').on('click', function () {
+      var text = $('#cite-bibtex').text();
+      function done(ok) {
+        $('#cite-copy-status').text(ok ? 'Copied to the clipboard.' : 'Could not copy, please select the text manually.');
+        setTimeout(function () { $('#cite-copy-status').text(''); }, 3000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var $t = $('<textarea>').val(text).css({ position: 'fixed', opacity: 0 }).appendTo('body');
+        $t[0].select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
+        $t.remove();
+        done(ok);
+      }
+    });
 
     // ---------- 3. Latest version on GitHub ----------
     function showVersion(v) {
