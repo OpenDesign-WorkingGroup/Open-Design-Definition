@@ -22,10 +22,10 @@
       --cobalt: #1F3FD1;
       --cobalt-dark: #172F9E;
       --mist: #EBEFF7;
-      --orange: #FF8A1F;
-      --orange-light: #FFA64D;
-      --orange-deep: #C94F0A;
-      --orange-deeper: #A94108;
+      --accent: #EB34C6;
+      --accent-light: #F68BE2;
+      --accent-deep: #C0179F;
+      --accent-deeper: #9E1285;
       --brand-gradient: linear-gradient(135deg, #9DB4EC 0%, #C4D3F4 50%, #E3EBFB 100%);
       --rule: #C5CEE0;
       --muted: #4A5873;
@@ -56,19 +56,19 @@
     .hero .nav-link { font-family: var(--font-head); color: var(--ink); }
     .hero .navbar-brand { font-weight: 600; }
     .hero .nav-link { font-weight: 500; }
-    .hero .nav-link:hover, .hero .nav-link:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--orange-deep); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-    .hero .navbar-toggler { border-color: var(--orange-deep); --bs-navbar-toggler-focus-width: .2rem; }
-    .hero .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(201,79,10,.4); }
+    .hero .nav-link:hover, .hero .nav-link:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--accent-deep); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+    .hero .navbar-toggler { border-color: var(--accent-deep); --bs-navbar-toggler-focus-width: .2rem; }
+    .hero .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(192,23,159,.4); }
     .hero .navbar-toggler-icon {
-      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23C94F0A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23C0179F' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
       background-image: var(--bs-navbar-toggler-icon-bg);
     }
     .hero-body { padding-block: 5rem 9rem; }
     .hero-version {
-      display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--orange);
-      border: 1px solid var(--orange); background: rgba(11,37,69,.55); padding: .2rem .6rem; margin-bottom: 1.5rem;
+      display: inline-block; font-family: var(--font-code); font-size: .9rem; color: var(--accent-light);
+      border: 1px solid var(--accent); background: var(--ink); padding: .2rem .6rem; margin-bottom: 1.5rem;
     }
-    .hero-version a { color: var(--orange); text-decoration: none; }
+    .hero-version a { color: var(--accent-light); text-decoration: none; }
     .hero-version a:hover, .hero-version a:focus-visible { text-decoration: underline; }
     .hero h1 {
       color: var(--ink); font-weight: 800; letter-spacing: -.025em; line-height: .95;
@@ -76,8 +76,8 @@
     }
     .hero .lead { font-family: var(--font-body); font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.4; max-width: 36rem; color: var(--ink); }
     .hero .btn { font-family: var(--font-head); font-weight: 600; border-radius: 0; padding: .7rem 1.4rem; }
-    .btn-accent { background: var(--orange-deep); color: #fff; border-color: var(--orange-deep); }
-    .btn-accent:hover, .btn-accent:focus-visible { background: var(--orange-deeper); color: #fff; border-color: var(--orange-deeper); }
+    .btn-accent { background: var(--accent-deep); color: #fff; border-color: var(--accent-deep); }
+    .btn-accent:hover, .btn-accent:focus-visible { background: var(--accent-deeper); color: #fff; border-color: var(--accent-deeper); }
     .btn-line { color: var(--ink); border-color: var(--ink); }
     .btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); }
 
@@ -101,7 +101,7 @@
     .page-section h3.sub { font-weight: 600; font-size: 1.35rem; margin-bottom: .5rem; }
 
     .meaning {
-      border-top: 4px solid var(--orange); background: #fff; height: 100%; padding: 1.1rem 1.25rem 1.5rem;
+      border-top: 4px solid var(--accent); background: #fff; height: 100%; padding: 1.1rem 1.25rem 1.5rem;
       box-shadow: 0 1px 3px rgba(11,37,69,.25), 0 8px 18px rgba(11,37,69,.2);
     }
     .meaning p { margin-bottom: 0; }
@@ -141,7 +141,7 @@
     .toc-title { font-weight: 600; margin-bottom: .6rem; }
     .toc ol { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--rule); }
     .toc li a { display: block; padding: .3rem 0 .3rem .9rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
-    .toc li a:hover, .toc li a:focus-visible { border-left-color: var(--orange); color: var(--cobalt); }
+    .toc li a:hover, .toc li a:focus-visible { border-left-color: var(--accent); color: var(--cobalt); }
     @media (min-width: 992px) { .toc-wrap { position: sticky; top: 1.5rem; } }
 
     .status-msg { font-family: var(--font-head); border-left: 4px solid var(--cobalt); background: var(--mist); padding: 1rem 1.25rem; }
@@ -283,13 +283,13 @@
     <div class="container">
       <h2>References</h2>
 
-      <h3 class="sub mt-4">Related definitions and licenses</h3>
-      <p class="text-muted-ink">The documents this definition is adapted from, and the licenses it recommends.</p>
-      <div id="refs-definitions"></div>
-
-      <h3 class="sub mt-5">Legal and design background</h3>
-      <p class="text-muted-ink">Works on design rights, Creative Commons licenses and open design practice.</p>
+      <h3 class="sub mt-4">About this process</h3>
+      <p class="text-muted-ink">The process for developing this definition has been documented in blog posts and scientific articles. You can read them here to understand more about what has happened so far.</p>
       <div id="refs-background"></div>
+
+      <h3 class="sub mt-5">Literature about Open Design</h3>
+      <p class="text-muted-ink">Many publications have studied Open Design, here you can find a selection of them.</p>
+      <div id="refs-definitions"></div>
     </div>
   </section>
 
