@@ -127,7 +127,11 @@
       font-family: var(--font-head); line-height: 1.2; letter-spacing: -.01em;
     }
     #definition-content h3 { font-size: 1.6rem; font-weight: 800; margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-    #definition-content h3:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+    #definition-content h3:first-child, #definition-content h2.doc-title + h3 { margin-top: 0; border-top: 0; padding-top: 0; }
+    #definition-content h2.doc-title {
+      font-family: var(--font-head); font-size: 2.1rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em;
+      margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 4px solid var(--accent);
+    }
     #definition-content h4 { font-size: 1.15rem; font-weight: 600; margin: 1.75rem 0 .5rem; }
     #definition-content p { max-width: none; margin-bottom: 1rem; }
     #definition-content ul, #definition-content ol { padding-left: 1.4rem; }
@@ -385,11 +389,11 @@
           });
         }
 
-        // The document title becomes the version badge, then is removed.
-        var $title = $doc.find('h2').first();
+        // The document title is kept as the first heading of the panel (it is not in the contents list);
+        // its version number also feeds the hero badge until the GitHub release is loaded.
+        var $title = $doc.find('h2').first().addClass('doc-title');
         var match = /v\.?\s*([0-9][0-9.]*)/i.exec($title.text());
         if (match) { $('#version').text(match[1]); }
-        $title.remove();
 
         // Build the table of contents from the section headings.
         var used = {};
