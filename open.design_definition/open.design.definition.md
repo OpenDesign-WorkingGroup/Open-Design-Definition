@@ -1,5 +1,5 @@
-The Open Design Definition v. 0.8
-=================================
+# The Open Design Definition v.1.0
+
 
 ## License
 This document is published under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. Parts of this document have been adopted from the [Open Source Hardware Definition](http://freedomdefined.org/OSHW) / [Open Source Definition](http://opensource.org/osd-annotated).
