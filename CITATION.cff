@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use or refer to this definition, please cite it using these metadata."
+title: "The Open Design Definition"
+abstract: >-
+  A formal and open definition of Open Design, co-designed during an open,
+  collaborative process: what it takes for a design to be open, and how to share it
+  under copyright, patents, design rights, trademarks and trade dress.
+version: "1.0.1"
+date-released: "2026-12-29"
+license: CC-BY-4.0
+authors:
+  - family-names: "Menichinelli"
+    given-names: "Massimo"
+  - family-names: "Kovač"
+    given-names: "Aleksandar"
+  - family-names: "Troxler"
+    given-names: "Peter"
+  - family-names: "Childs"
+    given-names: "Stuart"
+repository-code: "https://github.com/OpenDesign-WorkingGroup/Open-Design-Definition"
+url: "https://opendesigndefinition.org/"
+keywords:
+  - open design
+  - open source hardware
+  - open definition
+  - intellectual property
