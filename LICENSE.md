@@ -1,3 +1,3 @@
-CREATIVE COMMONS Attribution 3.0 Unported
+CREATIVE COMMONS Attribution 4.0 International
 
-Full version of this license can be accessed here: http://creativecommons.org/licenses/by/3.0/legalcode
+Full version of this license can be accessed here: https://creativecommons.org/licenses/by/4.0/legalcode

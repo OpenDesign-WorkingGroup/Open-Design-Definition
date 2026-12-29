@@ -41,8 +41,6 @@ As an example, here's the plan for the whole process (the *participation matrix*
 
 License
 -------
-The documentation of this project and the *meta* folder are released under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-The Open Design Definition still does not have a defined license as it does not exist yet, and we want to decide together its license.
-Each definition in the *open.design_definition* folder has its own license and the link is included in the file.
+The documentation of this project, the *meta* folder and the Open Design Definition are released under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Each definition in the *other.definitions* folder keeps its own license, and the link is included in the file.
 
-<a rel="license" href="http://creativecommons.org/licenses/by/3.0/"><img alt="Creative Commons License" style="border-width:0" src="http://i.creativecommons.org/l/by/3.0/88x31.png" /></a><br />
+<a rel="license" href="https://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://licensebuttons.net/l/by/4.0/88x31.png" /></a><br />
